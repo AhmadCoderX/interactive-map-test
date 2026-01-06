@@ -63,9 +63,9 @@ function App() {
   const handleMapKeyDown = useCallback(
     (event: React.KeyboardEvent) => {
       if (!venue) return;
-      handleKeyDown(event, venue);
+      handleKeyDown(event, venue, handleSeatClick);
     },
-    [venue, handleKeyDown],
+    [venue, handleKeyDown, handleSeatClick],
   );
 
   // Get currently focused/clicked seat for details display

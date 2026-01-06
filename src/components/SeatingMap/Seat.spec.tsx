@@ -153,7 +153,8 @@ test('Seat is not clickable when reserved', async ({ mount }) => {
     </svg>,
   );
 
-  await component.locator('circle').click();
+  // Use force: true to click even if disabled, but verify the handler wasn't called
+  await component.locator('circle').click({ force: true });
   expect(clicked).toBe(false);
 });
 

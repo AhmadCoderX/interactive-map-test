@@ -9,7 +9,7 @@ import { flattenSeats } from '../utils/seatHelpers';
 interface UseKeyboardNavigationReturn {
   focusedSeatId: string | null;
   setFocusedSeat: (seatId: string | null) => void;
-  handleKeyDown: (event: React.KeyboardEvent, venue: Venue) => void;
+  handleKeyDown: (event: React.KeyboardEvent, venue: Venue, onSelectSeat?: (seatId: string) => void) => void;
   moveToNextSeat: (venue: Venue) => void;
   moveToPreviousSeat: (venue: Venue) => void;
   moveToSeatAbove: (venue: Venue) => void;
@@ -136,7 +136,7 @@ export function useKeyboardNavigation(): UseKeyboardNavigationReturn {
   );
 
   const handleKeyDown = useCallback(
-    (event: React.KeyboardEvent, venue: Venue) => {
+    (event: React.KeyboardEvent, venue: Venue, onSelectSeat?: (seatId: string) => void) => {
       switch (event.key) {
         case 'ArrowRight':
           event.preventDefault();
@@ -154,11 +154,19 @@ export function useKeyboardNavigation(): UseKeyboardNavigationReturn {
           event.preventDefault();
           moveToSeatBelow(venue);
           break;
+        case 'Enter':
+        case ' ':
+          // Handle Enter/Space to select the focused seat
+          if (focusedSeatId && onSelectSeat) {
+            event.preventDefault();
+            onSelectSeat(focusedSeatId);
+          }
+          break;
         default:
           break;
       }
     },
-    [moveToNextSeat, moveToPreviousSeat, moveToSeatAbove, moveToSeatBelow],
+    [focusedSeatId, moveToNextSeat, moveToPreviousSeat, moveToSeatAbove, moveToSeatBelow],
   );
 
   return {
