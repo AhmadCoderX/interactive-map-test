@@ -1,0 +1,56 @@
+/**
+ * Seat component styles
+ * DRY Principle: Extracted seat-specific styles
+ */
+
+.seat {
+  pointer-events: auto; /* Enable clicks despite parent group's pointer-events: none */
+  will-change: fill, stroke, stroke-width; /* Optimize for transitions */
+  transition: fill var(--transition-duration) var(--transition-timing),
+    stroke var(--transition-duration) var(--transition-timing),
+    stroke-width var(--transition-duration) var(--transition-timing),
+    opacity var(--transition-duration) var(--transition-timing);
+}
+
+.seat--selectable {
+  cursor: pointer;
+}
+
+.seat--selectable:hover {
+  opacity: 0.85;
+  /* Removed transform: scale to prevent position shifts and flickering */
+}
+
+.seat--selected {
+  /* Stroke handled inline to prevent CSS conflicts */
+}
+
+.seat--focused {
+  stroke: var(--color-focus-outline);
+  stroke-width: 2;
+  outline: 2px solid var(--color-focus-outline);
+  outline-offset: 2px;
+}
+
+.seat:focus-visible {
+  outline: 2px solid var(--color-focus-outline);
+  outline-offset: 2px;
+}
+
+/* Status-based styles */
+.seat--available {
+  fill: var(--color-seat-available);
+}
+
+.seat--reserved {
+  fill: var(--color-seat-reserved);
+}
+
+.seat--sold {
+  fill: var(--color-seat-sold);
+}
+
+.seat--held {
+  fill: var(--color-seat-held);
+}
+

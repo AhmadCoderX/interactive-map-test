@@ -1,0 +1,39 @@
+/**
+ * Seating map container styles
+ */
+
+.seating-map-container {
+  width: 100%;
+  overflow: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--spacing-sm);
+  background: var(--color-background);
+}
+
+.seating-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: min(100%, 1024px);
+}
+
+.seating-map:focus-visible {
+  outline: 2px solid var(--color-focus-outline);
+  outline-offset: 2px;
+}
+
+.section-group {
+  pointer-events: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .seating-map-container {
+    max-width: 100%;
+  }
+
+  .seating-map {
+    min-width: 100%;
+  }
+}
+
